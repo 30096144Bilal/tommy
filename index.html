@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tommy Brown Coaching — Apply</title>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#100C0B;--bg-raise:#1B1513;--line:#332826;
+  --bone:#F3EEEC;--bone-dim:#98897F;--ember:#E0533A;
+  --ember-lite:#F0674E;--ember-deep:#A5361F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--bone);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ember-deep),var(--ember-lite));transition:width .45s cubic-bezier(.4,0,.2,1);z-index:50}
+#back{position:fixed;top:18px;left:20px;z-index:40;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-dim);background:none;border:none;cursor:pointer;padding:8px;opacity:0;pointer-events:none;transition:opacity .3s,color .2s}
+#back:hover{color:var(--bone)}
+#back.show{opacity:1;pointer-events:auto}
+#stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 28px 40px;overflow-y:auto}
+.panel{max-width:640px;width:100%;animation:rise .5s cubic-bezier(.16,.84,.44,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.qnum::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.94;margin:0;letter-spacing:.02em}
+.q{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:42px;line-height:1;margin:0 0 10px;letter-spacing:.02em}
+.qsub{color:var(--bone-dim);font-size:15px;margin:0 0 26px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--bg-raise);border:1px solid var(--line);border-radius:9px;padding:15px 18px;cursor:pointer;font-size:16px;color:var(--bone);text-align:left;width:100%;transition:border-color .18s,background .18s,transform .12s}
+.opt:hover{border-color:var(--ember);background:#211917}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--ember);background:#241512}
+.opt .badge{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;width:26px;height:26px;flex:0 0 26px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--bone-dim);transition:all .18s}
+.opt:hover .badge,.opt.sel .badge{border-color:var(--ember);color:var(--ember-lite);background:rgba(224,83,58,.15)}
+.field-in{width:100%;background:transparent;border:1px solid var(--line);border-radius:9px;color:var(--bone);font-family:'Inter',sans-serif;font-size:20px;padding:13px 14px;outline:none;transition:border-color .2s}
+.field-in:focus{border-color:var(--ember)}
+.field-in::placeholder{color:#5f544f}
+textarea.field-in{font-size:17px;min-height:140px;resize:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.phone-row{display:flex;gap:10px;align-items:flex-end}
+.flag{font-size:18px;border:1px solid var(--line);border-radius:9px;background:var(--bg-raise);color:var(--bone);padding:12px;outline:none;font-family:'Inter',sans-serif}
+.next{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--ember);color:#12100f;border:none;border-radius:9px;font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.05em;font-size:21px;padding:11px 32px;cursor:pointer;transition:background .18s,transform .12s}
+.next:hover{background:var(--ember-lite)}
+.next:active{transform:scale(.98)}
+.next:disabled{background:#352a27;color:#7d7069;cursor:not-allowed}
+.hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--bone-dim);margin-top:14px;letter-spacing:.04em}
+.hint b{color:var(--bone);font-weight:500}
+.welcome .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);margin:0 0 20px}
+.welcome h1{font-size:66px;margin-bottom:20px}
+.welcome h1 span{color:var(--ember-lite)}
+.welcome .lead{font-size:18px;color:#d6d0cd;margin:0 0 14px;max-width:52ch}
+.welcome .lead.dim{color:var(--bone-dim);font-size:16px}
+.sig{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--bone-dim);margin-top:26px;letter-spacing:.03em}
+.sig b{color:var(--bone)}
+.end{text-align:left}
+.end .mark{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.end.ok .mark{color:var(--ember)}
+.end.dq .mark{color:var(--bone-dim)}
+.end h1{font-size:56px;margin-bottom:18px}
+.end p{font-size:16px;color:#d6d0cd;margin:0 0 14px;max-width:50ch}
+.end p.dim{color:var(--bone-dim)}
+.bookbtn{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:var(--ember);color:#12100f;text-decoration:none;border-radius:9px;font-family:'Bebas Neue',sans-serif;font-size:22px;padding:13px 36px}
+.bookbtn:hover{background:var(--ember-lite)}
+.restart{position:fixed;bottom:18px;right:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4f453f;background:none;border:none;cursor:pointer;z-index:40}
+.restart:hover{color:var(--bone-dim)}
+#cal-wrap{margin-top:20px}
+#cal-embed{min-width:320px;height:650px}
+@media(max-width:560px){
+  .welcome h1{font-size:52px}.q{font-size:35px}.grid2{grid-template-columns:1fr}
+  #stage{padding-left:20px;padding-right:20px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="back" onclick="goBack()">← Back</button>
+<div id="stage"></div>
+<button class="restart" onclick="restart()" style="display:none" id="restartBtn">↺ Restart</button>
+
+<script>
+/* =========================
+   COACH SETUP
+   ========================= */
+const COACH_NAME = "Tommy Brown";
+const COACH_ROLE = "Fitness Coach";
+const CALENDLY_URL = "https://calendly.com/tommy-brown/coaching-call";
+
+/* Applicants selecting no income are disqualified, matching the original logic. */
+const FINANCE_DISQUALIFY = ['I have no source of income right now'];
+
+const answers = {};
+let idx = 0;
+
+const questions = [{"id": "goal", "num": "01", "type": "choice", "q": "What's your biggest fitness goal?", "sub": "Choose the goal that matters most.", "options": ["Lose body fat.", "Build muscle.", "Body recomposition.", "Improve confidence.", "Look athletic year-round."]}, {"id": "current", "num": "02", "type": "choice", "q": "Where are you starting from?", "sub": "No judgment — this is your starting point.", "options": ["Complete beginner.", "I've tried before but stopped.", "I train inconsistently.", "I train consistently.", "I'm fit but want to level up."]}, {"id": "obstacle", "num": "03", "type": "choice", "q": "What's been your biggest struggle?", "sub": "Pick the thing holding you back most.", "options": ["Nutrition.", "Training.", "Consistency.", "Motivation.", "Accountability."]}, {"id": "timeline", "num": "04", "type": "choice", "q": "How long have you wanted this transformation?", "sub": "This helps us understand how long you've been trying.", "options": ["Less than 6 months.", "6–12 months.", "1–3 years.", "3–5 years.", "Over 5 years."]}, {"id": "commitment", "num": "05", "type": "choice", "q": "How committed are you to changing your body?", "sub": "Coaching works when you're ready to execute.", "options": ["Ready now.", "Ready within weeks.", "Ready with the right coach.", "Need to sort things first.", "Just browsing."]}, {"id": "finance", "num": "06", "type": "choice", "q": "How would you describe your financial situation?", "sub": "This helps determine if coaching is realistic.", "options": ["I have no source of income right now", "My income doesn't fully cover my day-to-day expenses", "I can pay my bills but don't save much", "I can comfortably invest in coaching", "I'm financially comfortable."]}, {"id": "investment", "num": "07", "type": "choice", "q": "What investment are you comfortable making in coaching?", "sub": "Choose the closest option.", "options": ["Under $1,500", "$1,500–$2,500", "$2,500–$4,000", "$4,000+", "I'd like to understand the plan first."]}, {"id": "why", "num": "08", "type": "longtext", "q": "Why do you want Tommy Brown to coach you?", "sub": "Tell Tommy why this is important.", "placeholder": "Tell me about your goal, what you've tried, and why you're ready now."}, {"id": "email", "num": "09", "type": "email", "q": "What's your best email?", "sub": "This is where I'll send your next steps."}, {"id": "contact", "num": "10", "type": "contact", "q": "What's your name and phone number?", "sub": "So my team can reach out after reviewing your application."}];
+
+const stage = document.getElementById('stage');
+const bar = document.getElementById('progress');
+const backBtn = document.getElementById('back');
+const restartBtn = document.getElementById('restartBtn');
+
+function setProgress(){
+  const total = questions.length + 1;
+  bar.style.width = Math.min(100,(idx/total)*100)+'%';
+  backBtn.classList.toggle('show',idx>0 && idx<=questions.length);
+}
+
+function render(){
+  setProgress();
+  if(idx===0){renderWelcome();return;}
+  if(idx<=questions.length){renderQuestion(questions[idx-1]);return;}
+}
+
+function renderWelcome(){
+  restartBtn.style.display='none';
+  stage.innerHTML=`
+    <div class="panel welcome">
+      <p class="eyebrow">${COACH_NAME} ${COACH_ROLE} · Application</p>
+      <h1>Get Lean.<br><span>Stay Strong.</span></h1>
+      <p class="lead">Tommy Brown's 1-on-1 coaching helps people lose fat, build muscle, and create a physique they can actually maintain.</p>
+      <p class="lead dim">Answer a few honest questions below. If you're a good fit, you'll be able to book a call with ${COACH_NAME}.</p>
+      <p class="sig">— <b>${COACH_NAME}</b>, ${COACH_ROLE.replace('·','')}</p>
+      <button class="next" onclick="next()">Start my application →</button>
+      <p class="hint">Takes about 2 minutes · <b>10 questions</b></p>
+    </div>`;
+}
+
+function renderQuestion(item){
+  restartBtn.style.display='none';
+  let inner=`<div class="qnum">Question ${item.num}</div><p class="q">${item.q}</p>${item.sub?`<p class="qsub">${item.sub}</p>`:''}`;
+
+  if(item.type==='choice'){
+    inner+=`<div class="opts">`;
+    item.options.forEach((o,i)=>{
+      const text=typeof o==='string'?o:o.label;
+      const letter=String.fromCharCode(65+i);
+      inner+=`<button class="opt" onclick="pick('${item.id}',${i})"><span class="badge">${letter}</span><span>${escapeHtml(text)}</span></button>`;
+    });
+    inner+=`</div><p class="hint">Press <b>A–${String.fromCharCode(64+item.options.length)}</b> or click</p>`;
+  }
+
+  else if(item.type==='longtext'){
+    inner+=`<textarea class="field-in" id="in_${item.id}" rows="5" placeholder="${escapeAttr(item.placeholder||'')}" oninput="validText('${item.id}')">${escapeHtml(answers[item.id]||'')}</textarea>
+    <br><button class="next" id="textNext" onclick="submitText('${item.id}')" disabled>Continue →</button>
+    <p class="hint">A thoughtful answer helps me understand your goals · <b>Ctrl+Enter</b> to continue</p>`;
+  }
+
+  else if(item.type==='email'){
+    inner+=`<input class="field-in" type="email" id="in_email" placeholder="you@email.com" value="${escapeAttr(answers.email||'')}" oninput="validEmail()" onkeydown="if(event.key==='Enter')submitEmail()">
+    <button class="next" id="emailNext" onclick="submitEmail()" disabled>Continue →</button>
+    <p class="hint">Press <b>Enter</b> to continue</p>`;
+  }
+
+  else if(item.type==='contact'){
+    inner+=`<div class="grid2">
+      <input class="field-in" id="in_first" placeholder="First name" value="${escapeAttr(answers.first||'')}" oninput="validContact()">
+      <input class="field-in" id="in_last" placeholder="Last name" value="${escapeAttr(answers.last||'')}" oninput="validContact()">
+    </div>
+    <div class="phone-row" style="margin-top:18px">
+      <select class="flag" id="in_flag" onchange="validContact()">
+        <option value="+44">🇬🇧 +44</option>
+        <option value="+1">🇺🇸 +1</option>
+        <option value="+1">🇨🇦 +1</option>
+        <option value="+61">🇦🇺 +61</option>
+        <option value="+52">🇲🇽 +52</option>
+        <option value="+33">🇫🇷 +33</option>
+        <option value="+49">🇩🇪 +49</option>
+        <option value="+34">🇪🇸 +34</option>
+        <option value="+39">🇮🇹 +39</option>
+        <option value="+31">🇳🇱 +31</option>
+        <option value="+971">🇦🇪 +971</option>
+        <option value="+27">🇿🇦 +27</option>
+        <option value="+91">🇮🇳 +91</option>
+        <option value="+92">🇵🇰 +92</option>
+        <option value="+som">🌐 Other</option>
+      </select>
+      <input class="field-in" type="tel" id="in_phone" placeholder="Phone number" value="${escapeAttr(answers.phoneRaw||'')}" oninput="validContact()" onkeydown="if(event.key==='Enter')submitContact()">
+    </div>
+    <button class="next" id="contactNext" onclick="submitContact()" disabled>Submit application →</button>
+    <p class="hint">Your details are used to contact you about your application.</p>`;
+  }
+
+  stage.innerHTML=`<div class="panel">${inner}</div>`;
+
+  if(item.type==='email') validEmail();
+  if(item.type==='contact') validContact();
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+function escapeAttr(str){return escapeHtml(str);}
+
+function pick(id,i){
+  const item=questions.find(q=>q.id===id);
+  const opt=item.options[i];
+  answers[id]=typeof opt==='string'?opt:opt.label;
+  const btns=stage.querySelectorAll('.opt');
+  btns.forEach(b=>b.classList.remove('sel'));
+  if(btns[i])btns[i].classList.add('sel');
+  setTimeout(()=>next(),260);
+}
+
+function validText(id){
+  const el=document.getElementById('in_'+id);
+  const btn=document.getElementById('textNext');
+  if(el&&btn)btn.disabled=el.value.trim().length<3;
+}
+function submitText(id){
+  const el=document.getElementById('in_'+id);
+  if(!el||el.value.trim().length<3)return;
+  answers[id]=el.value.trim();
+  next();
+}
+
+function validEmail(){
+  const el=document.getElementById('in_email');
+  const btn=document.getElementById('emailNext');
+  if(!el||!btn)return false;
+  const v=el.value.trim();
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  btn.disabled=!ok;
+  return ok;
+}
+function submitEmail(){
+  if(!validEmail())return;
+  answers.email=document.getElementById('in_email').value.trim();
+  next();
+}
+
+function validContact(){
+  const f=document.getElementById('in_first');
+  const l=document.getElementById('in_last');
+  const p=document.getElementById('in_phone');
+  const btn=document.getElementById('contactNext');
+  if(!f||!l||!p||!btn)return;
+  btn.disabled=!(f.value.trim()&&l.value.trim()&&p.value.trim().length>=6);
+}
+function submitContact(){
+  if(document.getElementById('contactNext').disabled)return;
+  answers.first=document.getElementById('in_first').value.trim();
+  answers.last=document.getElementById('in_last').value.trim();
+  answers.phoneRaw=document.getElementById('in_phone').value.trim();
+  answers.phone=document.getElementById('in_flag').value+' '+answers.phoneRaw;
+  finish();
+}
+
+function finish(){
+  const route=FINANCE_DISQUALIFY.includes(answers.finance)?'dq':'ok';
+  routeEnd(route);
+}
+
+function next(){idx++;render();}
+function goBack(){if(idx>0){idx--;render();}}
+function restart(){
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  idx=0;
+  render();
+}
+
+function routeEnd(route){
+  idx=questions.length+1;
+  bar.style.width='100%';
+  backBtn.classList.remove('show');
+  restartBtn.style.display='block';
+
+  if(route==='ok'){
+    stage.innerHTML=`
+      <div class="panel end ok">
+        <div class="mark">✓ Application received — you qualify</div>
+        <h1>Let's lock in<br>your call.</h1>
+        <p>You're one step from working with ${COACH_NAME}. Pick a time below and come ready to talk honestly about where you're at and where you want to go.</p>
+        <p class="dim">Your answers have been recorded for review before the call.</p>
+        <div id="cal-wrap"><div id="cal-embed"></div></div>
+        <a class="bookbtn" href="${CALENDLY_URL}" target="_blank" rel="noopener">Open calendar in new tab →</a>
+      </div>`;
+    loadCalendly();
+  }else{
+    stage.innerHTML=`
+      <div class="panel end dq">
+        <div class="mark">Application closed</div>
+        <h1>Thanks for<br>applying.</h1>
+        <p>Right now it doesn't look like the timing or resources are aligned for coaching — and that's okay.</p>
+        <p class="dim">If your situation changes, you're welcome to apply again. In the meantime, follow ${COACH_NAME} for free training and content.</p>
+      </div>`;
+  }
+}
+
+function loadCalendly(){
+  const doInit=()=>{
+    if(window.Calendly&&document.getElementById('cal-embed')){
+      window.Calendly.initInlineWidget({
+        url:CALENDLY_URL+'?hide_gdpr_banner=1&background_color=1B1513&text_color=F3EEEC&primary_color=E0533A',
+        parentElement:document.getElementById('cal-embed')
+      });
+    }
+  };
+  if(window.Calendly){doInit();return;}
+  let s=document.getElementById('calendly-js');
+  if(!s){
+    s=document.createElement('script');
+    s.id='calendly-js';
+    s.src='https://assets.calendly.com/assets/external/widget.js';
+    s.async=true;
+    s.onload=doInit;
+    document.body.appendChild(s);
+  }else{s.addEventListener('load',doInit);}
+}
+
+document.addEventListener('keydown',e=>{
+  if(idx>0&&idx<=questions.length){
+    const item=questions[idx-1];
+    if(item.type==='longtext'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+      submitText(item.id);return;
+    }
+    if(item.type==='email'&&e.key==='Enter'){submitEmail();return;}
+    if(item.type==='contact'&&e.key==='Enter'){submitContact();return;}
+    if(item.type==='choice'){
+      const n=e.key.toUpperCase().charCodeAt(0)-65;
+      if(n>=0&&n<item.options.length)pick(item.id,n);
+    }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
